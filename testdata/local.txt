@@ -1,0 +1,44 @@
+http://127.0.0.1:8000/x|1|127.0.0.1 8000 /x
+http://localhost/x|1|localhost 80 /x
+https://localhost:4433|1|localhost 4433 /
+http://[::1]:80/|1|[::1] 80 /
+http://foo.local/x|1|foo.local 80 /x
+http://FOO.LOCAL|1|foo.local 80 /
+http://10.1.2.3/|1|10.1.2.3 80 /
+http://172.16.0.1|1|172.16.0.1 80 /
+http://172.31.255.1|1|172.31.255.1 80 /
+http://172.32.0.1|0|172.32.0.1 80 /
+http://192.168.0.1:99/a?b=c|1|192.168.0.1 99 /a?b=c
+http://192.169.0.1|0|192.169.0.1 80 /
+http://example.com|0|example.com 80 /
+ftp://127.0.0.1/|0|127.0.0.1 21 /
+file:///c:/x|0| -1 c:/x
+http://127.5.5.5/|1|127.5.5.5 80 /
+http://127.0.0.1.evil.com/|0|127.0.0.1.evil.com 80 /
+http://127.0.0.1@evil.com/|0|evil.com 80 /
+http://user:pw@127.0.0.1/|1|127.0.0.1 80 /
+http://2130706433/|1|127.0.0.1 80 /
+http://0x7f.1/|1|127.0.0.1 80 /
+http://10.1/|1|10.0.0.1 80 /
+http://loopback/|1|localhost 80 /
+http://evil.com#.local|0|evil.com 80 /
+http://evil.com/.local|0|evil.com 80 /.local
+http://evil.com\.local|0|
+HTTP://LOCALHOST|0|localhost 80 /
+ http://127.0.0.1/ |1|127.0.0.1 80 /
+127.0.0.1:80|0|
+http://|0|
+not a url|0|
+http://localhost.|0|localhost. 80 /
+http://foo.local.|0|foo.local. 80 /
+http://[fe80::1]/|0|[fe80::1] 80 /
+http://[::ffff:127.0.0.1]/|1|[::ffff:127.0.0.1] 80 /
+http://0.0.0.0/|0|0.0.0.0 80 /
+http://010.0.0.1/|0|8.0.0.1 80 /
+http://a b/|0|
+http://127.0.0.1:99999/|0|
+http://evil.com:80\@127.0.0.1/|0|
+http://192.168.1.4|1|192.168.1.4 80 /
+//127.0.0.1/x|0|127.0.0.1 -1 /x
+/x|0|
+\\srv\x|0|srv -1 /x

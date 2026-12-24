@@ -1,0 +1,108 @@
+{
+  "Visible": true,
+  "RefreshMs": 1000,
+  "Acrylic": false,
+  "StartWithWindows": true,
+  "Items": [
+    {
+      "Id": "cpu",
+      "Type": "cpu",
+      "On": true,
+      "Label": null,
+      "Color": null,
+      "Value": null,
+      "Extra": null
+    },
+    {
+      "Id": "ramgb",
+      "Type": "ramgb",
+      "On": true,
+      "Label": null,
+      "Color": null,
+      "Value": null,
+      "Extra": null
+    },
+    {
+      "Id": "ram",
+      "Type": "ram",
+      "On": false,
+      "Label": null,
+      "Color": null,
+      "Value": null,
+      "Extra": null
+    },
+    {
+      "Id": "gpu1",
+      "Type": "gpu1",
+      "On": true,
+      "Label": null,
+      "Color": null,
+      "Value": null,
+      "Extra": null
+    },
+    {
+      "Id": "gpu2",
+      "Type": "gpu2",
+      "On": true,
+      "Label": null,
+      "Color": null,
+      "Value": null,
+      "Extra": null
+    },
+    {
+      "Id": "net",
+      "Type": "net",
+      "On": false,
+      "Label": null,
+      "Color": null,
+      "Value": null,
+      "Extra": null
+    },
+    {
+      "Id": "text-2",
+      "Type": "text",
+      "On": true,
+      "Label": "Caf\u00e9 \u002B \u003Cb\u003E",
+      "Color": "#ff922b",
+      "Value": "\u0633\u0644\u0627\u0645 \ud83d\ude00",
+      "Extra": null
+    },
+    {
+      "Id": "custom",
+      "Type": "custom",
+      "On": false,
+      "Label": null,
+      "Color": null,
+      "Value": "http://127.0.0.1:8000/a?b=1\u0026c=2",
+      "Extra": "data.total"
+    }
+  ],
+  "Theme": "Emerald",
+  "Accent": "#4f7dff",
+  "Size": 100,
+  "OpacityPct": 35,
+  "Opacity": null,
+  "Roundness": 100,
+  "Spacing": 11,
+  "Position": "TopCentre",
+  "DotsLabels": "Both",
+  "ScreenModes": {
+    "\\\\.\\DISPLAY2": "Off"
+  },
+  "HiddenScreens": null,
+  "HideOnFullscreen": true,
+  "ClickThrough": true,
+  "PrayerBar": true,
+  "PrayerGlow": true,
+  "PrayerSound": false,
+  "GlowSeconds": 60,
+  "GlowColor": "White",
+  "PrayerAdjustMinutes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "City": "Rabat"
+}

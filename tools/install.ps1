@@ -1,12 +1,12 @@
 # Installs PerfBar for the current user (no admin): copies PerfBar.exe to %LOCALAPPDATA%\PerfBar, puts a "PerfBar"
 # shortcut on the Desktop, turns on "Start with Windows" and starts it. Run from a normal PowerShell window:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\install.ps1
-# It takes dist\PerfBar.exe (your own build) or a PerfBar.exe next to this script (a downloaded release).
+# It takes target\release\PerfBar.exe (your own build) or a PerfBar.exe next to this script (a downloaded release).
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$src = Join-Path $root 'dist\PerfBar.exe'
+$src = Join-Path $root 'target\release\PerfBar.exe'
 if (-not (Test-Path $src)) { $src = Join-Path $PSScriptRoot 'PerfBar.exe' }
-if (-not (Test-Path $src)) { throw "Build first: dotnet publish PerfBar -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist" }
+if (-not (Test-Path $src)) { throw "Build first: cargo build --release" }
 
 $dir = Join-Path $env:LOCALAPPDATA 'PerfBar'
 $exe = Join-Path $dir 'PerfBar.exe'

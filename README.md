@@ -6,13 +6,13 @@
 
 **A tiny glass status bar for Windows: your PC, your prayer times and anything else you care about, on every screen.**
 
-![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4) ![.NET 8](https://img.shields.io/badge/.NET-8-512bd4) ![version 2.0](https://img.shields.io/badge/version-2.0-3ddc97) ![no telemetry](https://img.shields.io/badge/telemetry-none-868e96)
+![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4) ![Rust](https://img.shields.io/badge/Rust-native-ce422b) ![version 2.0](https://img.shields.io/badge/version-2.0-3ddc97) ![no telemetry](https://img.shields.io/badge/telemetry-none-868e96)
 
 <img src="docs/bar-dark.png" alt="The PerfBar pill">
 
 </div>
 
-It floats at the top of each monitor, always on top, click-through, and never takes focus.
+It floats at the top of each monitor, always on top, click-through, and never takes focus. One file of under 1 MB, written in Rust, with nothing else to install.
 
 ## Settings
 
@@ -64,12 +64,12 @@ Worked out on your PC (no internet) with the Moroccan method: Fajr 19°, Isha 17
 
 ## Install
 
-Needs Windows 10 or 11 and the [.NET 8 SDK](https://dotnet.microsoft.com/download) (or newer) to build.
+Needs Windows 10 or 11, and to build it [Rust](https://rustup.rs) with the Visual Studio C++ build tools.
 
 ```powershell
 git clone https://github.com/hammaselhoucine21-a11y/PerfBar.git
 cd PerfBar
-dotnet publish PerfBar -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist
+cargo build --release
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\install.ps1
 ```
 
@@ -91,9 +91,9 @@ Two items are made for the author's own setup and stay on your PC: **Trades** re
 ## For developers
 
 ```powershell
-dotnet run --project PerfBar
-PerfBar.exe --test            # checks settings, items, prayer and every settings control
-PerfBar.exe --shots docs      # redraws the pictures on this page with made-up readings
+cargo test
+target\release\PerfBar.exe --test            # settings, items, prayer and every settings control
+target\release\PerfBar.exe --shots docs      # redraws the pictures on this page with made-up readings
 ```
 
-`PerfBar/`: `BarWindow` (the pill), `GlowWindow`, `TrayIcon`, `Ui/` (settings window), `Metrics/` (readers), `Items.cs` (the item list), `Native/` (Win32, PDH, DXGI).
+Drawn with Direct2D and DirectWrite through the [`windows`](https://crates.io/crates/windows) crate, no GUI toolkit. In `src/`: `bar` (the pill), `glow`, `tray` and `menu`, `panel` and `settings_win` (the settings window), `metrics/` (readers), `items` (the item list). Set `PERFBAR_PROFILE=name` to run a test copy with its own settings beside the normal one.

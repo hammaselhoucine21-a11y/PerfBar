@@ -1,4 +1,4 @@
-# Draws the PerfBar logo (dark disc with three coloured bars, same as the tray icon) and saves PerfBar\app.ico
+# Draws the PerfBar logo (dark disc with three coloured bars, same as the tray icon) and saves res\app.ico
 # (16 to 256 px, PNG inside). Usage: powershell -File tools\make-icon.ps1
 Add-Type -AssemblyName System.Drawing
 
@@ -40,6 +40,6 @@ for ($i = 0; $i -lt $sizes.Count; $i++) {
 }
 foreach ($p in $pngs) { $w.Write($p) }
 $w.Flush()
-$target = Join-Path (Split-Path $PSScriptRoot -Parent) 'PerfBar\app.ico'
+$target = Join-Path (Split-Path $PSScriptRoot -Parent) 'res\app.ico'
 [System.IO.File]::WriteAllBytes($target, $out.ToArray())
 "wrote $target ($($out.Length) bytes)"
