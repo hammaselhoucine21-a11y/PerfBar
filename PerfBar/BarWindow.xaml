@@ -1,0 +1,16 @@
+<Window x:Class="PerfBar.BarWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PerfBar"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True"
+        Focusable="False" IsHitTestVisible="False" SizeToContent="Manual"
+        WindowStartupLocation="Manual" Width="300" Height="30"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="12">
+    <Border x:Name="Pill" CornerRadius="15" BorderThickness="1" BorderBrush="#29FFFFFF"
+            Background="#8C1C1C20" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <StackPanel x:Name="Host" Orientation="Horizontal" VerticalAlignment="Center"
+                    HorizontalAlignment="Center" Margin="14,0,14,0" />
+    </Border>
+</Window>
