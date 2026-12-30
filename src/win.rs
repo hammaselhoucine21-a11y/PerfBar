@@ -51,6 +51,20 @@ pub fn reg_set(key: &str, name: &str, value: &str) {
     }
 }
 
+pub fn reg_set_dword(key: &str, name: &str, value: u32) {
+    let (k, n) = (wide(key), wide(name));
+    unsafe {
+        let _ = RegSetKeyValueW(HKEY_CURRENT_USER, PCWSTR(k.as_ptr()), PCWSTR(n.as_ptr()), REG_DWORD.0, Some((&raw const value).cast()), 4);
+    }
+}
+
+pub fn reg_delete_tree(key: &str) {
+    let k = wide(key);
+    unsafe {
+        let _ = RegDeleteTreeW(HKEY_CURRENT_USER, PCWSTR(k.as_ptr()));
+    }
+}
+
 pub fn reg_delete(key: &str, name: &str) {
     let (k, n) = (wide(key), wide(name));
     unsafe {

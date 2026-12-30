@@ -276,6 +276,17 @@ pub mod autostart {
         write(RUN_KEY, NAME, enable);
     }
 
+    /// The installer: starts the installed copy, not the file it runs from.
+    pub fn set_exe(exe: &std::path::Path) {
+        if win::profile().is_none() {
+            win::reg_set(RUN_KEY, NAME, &format!("\"{}\" --autostart", exe.display()));
+        }
+    }
+
+    pub fn remove() {
+        set(false);
+    }
+
     pub fn write(key: &str, name: &str, enable: bool) {
         if enable {
             if let Ok(exe) = std::env::current_exe() {

@@ -10,6 +10,7 @@ mod dates;
 mod fmt;
 mod gfx;
 mod glow;
+mod install;
 mod items;
 mod menu;
 mod metrics;
@@ -39,6 +40,10 @@ fn main() {
         std::process::exit(i32::from(!failed.is_empty()));
     } else if let Some(i) = args.iter().position(|a| a == "--shots") {
         shots::render(args.get(i + 1).map_or(temp.as_path(), std::path::Path::new));
+    } else if has("--uninstall") {
+        std::process::exit(install::uninstall(has("--quiet")));
+    } else if has("--install") || std::env::current_exe().is_ok_and(|e| install::is_setup(&e)) {
+        std::process::exit(install::install(has("--quiet")));
     } else {
         app::run(&args);
     }

@@ -6,13 +6,37 @@
 
 **A tiny glass status bar for Windows: your PC, your prayer times and anything else you care about, on every screen.**
 
-![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4) ![Rust](https://img.shields.io/badge/Rust-native-ce422b) ![version 2.0](https://img.shields.io/badge/version-2.0-3ddc97) ![no telemetry](https://img.shields.io/badge/telemetry-none-868e96)
+![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4) ![Rust](https://img.shields.io/badge/Rust-native-ce422b) ![version 2.1](https://img.shields.io/badge/version-2.1-3ddc97) ![no telemetry](https://img.shields.io/badge/telemetry-none-868e96)
 
 <img src="docs/bar-dark.png" alt="The PerfBar pill">
 
 </div>
 
-It floats at the top of each monitor, always on top, click-through, and never takes focus. One file of under 1 MB, written in Rust, with nothing else to install.
+## Install
+
+**Do not use the green *Code → Download ZIP* button: that is the source code, not the app.** Use one of these two ways. Windows 10 or 11, no admin rights, nothing else to install.
+
+### Way 1: the installer (easiest)
+
+1. **[Download PerfBar-Setup.exe](https://github.com/hammaselhoucine21-a11y/PerfBar/releases/latest/download/PerfBar-Setup.exe)** (about 1 MB)
+2. Double-click it and choose **Yes**.
+3. PerfBar appears at the top of your screen, with an icon on the Desktop.
+
+If Windows shows a blue *Windows protected your PC* box, that is because the app is new and not signed with a paid certificate. If you trust this page, choose **More info**, then **Run anyway**.
+
+### Way 2: one line in CMD
+
+Press <kbd>Win</kbd>+<kbd>R</kbd>, type `cmd`, press <kbd>Enter</kbd>, then paste this line and press <kbd>Enter</kbd>:
+
+```bat
+powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/hammaselhoucine21-a11y/PerfBar/main/install.ps1 | iex"
+```
+
+Already downloaded the ZIP? Extract it and double-click **`INSTALL - double-click me.cmd`**. It does the same thing.
+
+**Update:** install again the same way; your settings stay. **Remove:** Windows *Settings → Apps → Installed apps → PerfBar → Uninstall*.
+
+PerfBar floats at the top of each monitor, always on top, click-through, and never takes focus. One file of under 1 MB, written in Rust, with nothing else to install.
 
 ## Settings
 
@@ -62,19 +86,6 @@ Worked out on your PC (no internet) with the Moroccan method: Fajr 19°, Isha 17
 
 <img src="docs/prayer-glow.png" alt="The prayer glow">
 
-## Install
-
-Needs Windows 10 or 11, and to build it [Rust](https://rustup.rs) with the Visual Studio C++ build tools.
-
-```powershell
-git clone https://github.com/hammaselhoucine21-a11y/PerfBar.git
-cd PerfBar
-cargo build --release
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\install.ps1
-```
-
-This copies the app to `%LOCALAPPDATA%\PerfBar`, adds a Desktop shortcut and starts it with Windows. No admin rights. To remove it: quit PerfBar, delete that folder and the shortcut, and switch off *Start with Windows* first.
-
 ## Privacy and network
 
 No account, no telemetry, no keys. Settings live in `%APPDATA%\PerfBar\settings.json`. Web requests happen only for items you switch on:
@@ -90,10 +101,17 @@ Two items are made for the author's own setup and stay on your PC: **Trades** re
 
 ## For developers
 
+Building it yourself needs [Rust](https://rustup.rs) and the Visual Studio C++ build tools.
+
 ```powershell
+git clone https://github.com/hammaselhoucine21-a11y/PerfBar.git
+cd PerfBar
+cargo build --release
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\install.ps1        # installs your build
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-setup.ps1    # makes dist\PerfBar-Setup.exe
 cargo test
 target\release\PerfBar.exe --test            # settings, items, prayer and every settings control
 target\release\PerfBar.exe --shots docs      # redraws the pictures on this page with made-up readings
 ```
 
-Drawn with Direct2D and DirectWrite through the [`windows`](https://crates.io/crates/windows) crate, no GUI toolkit. In `src/`: `bar` (the pill), `glow`, `tray` and `menu`, `panel` and `settings_win` (the settings window), `metrics/` (readers), `items` (the item list). Set `PERFBAR_PROFILE=name` to run a test copy with its own settings beside the normal one.
+Drawn with Direct2D and DirectWrite through the [`windows`](https://crates.io/crates/windows) crate, no GUI toolkit. In `src/`: `bar` (the pill), `glow`, `tray` and `menu`, `panel` and `settings_win` (the settings window), `metrics/` (readers), `items` (the item list), `install` (the setup and uninstall). Set `PERFBAR_PROFILE=name` to run a test copy with its own settings beside the normal one.

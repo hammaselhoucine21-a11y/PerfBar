@@ -78,6 +78,28 @@ fn name(base: &str) -> Vec<u16> {
     win::wide(&win::profile().map_or(format!(r"Local\{base}"), |p| format!(r"Local\{base}.{p}")))
 }
 
+/// The hidden window's title: a test copy has its own.
+fn host_title() -> Vec<u16> {
+    win::wide(&win::profile().map_or("PerfBar".into(), |p| format!("PerfBar.{p}")))
+}
+
+/// Asks a running copy to quit (it saves its settings) and waits for it; one that hangs is ended.
+pub fn close_running() {
+    let title = host_title();
+    unsafe {
+        let Ok(hwnd) = FindWindowW(HOST_CLASS, PCWSTR(title.as_ptr())) else { return };
+        let mut pid = 0;
+        GetWindowThreadProcessId(hwnd, Some(&mut pid));
+        let Ok(process) = OpenProcess(PROCESS_SYNCHRONIZE | PROCESS_TERMINATE, false, pid) else { return };
+        let _ = PostMessageW(Some(hwnd), WM_CLOSE, WPARAM(0), LPARAM(0));
+        if WaitForSingleObject(process, 8000) != WAIT_OBJECT_0 {
+            let _ = TerminateProcess(process, 1);
+            WaitForSingleObject(process, 3000);
+        }
+        let _ = CloseHandle(process);
+    }
+}
+
 /// Runs the app until it quits.
 pub fn run(args: &[String]) {
     let has = |a: &str| args.iter().any(|x| x == a);
@@ -114,8 +136,9 @@ pub fn run(args: &[String]) {
         class(settings_win::CLASS, Some(settings_proc), CS_DBLCLKS, IDC_ARROW);
         class(menu::CLASS, Some(menu::proc), CS_DROPSHADOW, IDC_ARROW);
 
+        let title = host_title();
         // a normal (never shown) window: message-only windows do not hear about display changes
-        let Ok(hwnd) = CreateWindowExW(WS_EX_TOOLWINDOW, HOST_CLASS, w!("PerfBar"), WS_POPUP, 0, 0, 0, 0, None, None, Some(win::instance()), None)
+        let Ok(hwnd) = CreateWindowExW(WS_EX_TOOLWINDOW, HOST_CLASS, PCWSTR(title.as_ptr()), WS_POPUP, 0, 0, 0, 0, None, None, Some(win::instance()), None)
         else {
             return;
         };
